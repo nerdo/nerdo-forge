@@ -4,7 +4,7 @@ This file governs how Claude Code should behave when editing this plugin. For us
 
 ## Plugin purpose
 
-nerdo-forge is a Claude Code plugin marketplace that ships opinionated agents (`agents/`), a status line (`src/statusline.ts`), slash commands (`commands/`), a setup skill, and a bundle of MCP servers (declared in `plugins/nerdo-mcp-bundle/.claude-plugin/plugin.json`). The marketplace consists of three installable plugins: **nerdo-essentials** (agents, statusline, commands), **nerdo-mcp-bundle** (MCP servers), and **jj-snapshot** (jj working-copy snapshots). Agents here are spawned as subagents by the user's main Claude Code session.
+nerdo-forge is a Claude Code plugin marketplace that ships opinionated agents (`agents/`), a status line (`src/statusline.ts`), slash commands (`commands/`), a setup skill, skills (`skills/`), and a bundle of MCP servers (declared in `plugins/nerdo-mcp-bundle/.claude-plugin/plugin.json`). The marketplace consists of three installable plugins: **nerdo-essentials** (agents, statusline, commands, skills), **nerdo-mcp-bundle** (MCP servers), and **jj-snapshot** (jj working-copy snapshots). Agents here are spawned as subagents by the user's main Claude Code session.
 
 ### Bundled MCP servers
 

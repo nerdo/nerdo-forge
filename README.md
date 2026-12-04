@@ -1,6 +1,6 @@
 # nerdo-forge — Plugin Marketplace
 
-A Claude Code plugin marketplace with three installable plugins: **nerdo-essentials** (agents, statusline, commands, setup), **nerdo-mcp-bundle** (MCP servers), and **jj-snapshot** (jj working-copy snapshots).
+A Claude Code plugin marketplace with three installable plugins: **nerdo-essentials** (agents, statusline, commands, setup, skills), **nerdo-mcp-bundle** (MCP servers), and **jj-snapshot** (jj working-copy snapshots).
 
 ## What's Included
 
@@ -16,6 +16,8 @@ The primary plugin. Includes:
 **Specialized agents** — researcher, root-cause-analyzer, ui-tester — spawned by the host Claude Code session for delegated work.
 
 **Setup command** — configures statusline and permission bundles.
+
+**Skills** — `socratic-tutor`, a strict tutor that teaches a topic by asking questions, tracks a skill map at levels 0–5, and ends with a final assessment. Start it by asking to be taught, tutored, quizzed, or drilled on a topic. Copied unchanged from [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) at commit `45a7e47`, under the MIT license kept beside it in `skills/socratic-tutor/LICENSE.md`.
 
 ### nerdo-mcp-bundle
 
