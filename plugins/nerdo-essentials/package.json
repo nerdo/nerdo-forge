@@ -9,11 +9,13 @@
     "version:sync": "bun run scripts/sync-version.ts",
     "bump:patch": "bun run scripts/bump-version.ts patch",
     "bump:minor": "bun run scripts/bump-version.ts minor",
-    "bump:major": "bun run scripts/bump-version.ts major"
+    "bump:major": "bun run scripts/bump-version.ts major",
+    "skills:sync": "bun run scripts/sync-upstream-skills.ts"
   },
   "devDependencies": {
     "@types/bun": "latest",
-    "@types/node": "latest"
+    "@types/node": "latest",
+    "arktype": "^3.0.2"
   },
   "peerDependencies": {
     "typescript": "^5"

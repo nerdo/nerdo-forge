@@ -17,7 +17,7 @@ The primary plugin. Includes:
 
 **Setup command** — configures statusline and permission bundles.
 
-**Skills** — `socratic-tutor`, a strict tutor that teaches a topic by asking questions, tracks a skill map at levels 0–5, and ends with a final assessment. Start it by asking to be taught, tutored, quizzed, or drilled on a topic. Copied unchanged from [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/45a7e47ad18b692e0df94df5619bc38b482f3d51/socratic-tutor) at commit `45a7e47`, under the MIT license kept beside it in `skills/socratic-tutor/LICENSE.md`.
+**Skills** — `socratic-tutor`, a strict tutor that teaches a topic by asking questions, tracks a skill map at levels 0–5, and ends with a final assessment. Start it by asking to be taught, tutored, quizzed, or drilled on a topic. Copied unchanged from [janestreet/agent_skills](https://github.com/janestreet/agent_skills), under the MIT license kept beside it in `skills/socratic-tutor/LICENSE.md`. The commit it was copied from is recorded in `plugins/nerdo-essentials/upstream-skills.json`.
 
 ### nerdo-mcp-bundle
 
@@ -92,7 +92,20 @@ Requires [bun](https://bun.sh).
 bun install
 bun run test        # Run the tests
 bun run typecheck   # Type-check without emitting
+bun run skills:sync # Copy the latest upstream skills into nerdo-essentials
 ```
+
+### Updating upstream skills
+
+`plugins/nerdo-essentials/upstream-skills.json` lists the repositories whose skills the plugin copies. For each one, `bun run skills:sync`:
+
+- Copies every top-level folder that holds a `SKILL.md` into `plugins/nerdo-essentials/skills/`, replacing the old copy whole.
+- Puts the repository's license file beside each copied skill.
+- Removes a copied skill that the repository no longer has.
+- Records the commit it copied and the skills it took.
+- Stops with an error, before changing anything for that repository, when an upstream skill has the same name as a local skill that did not come from it.
+
+It prints what it added, updated, and removed. Review the change with `jj diff`, then release it as a minor version (`bun run bump:minor`). To take skills from another repository, add an entry to `sources` with `repo`, `ref` (the branch), `license` (the license file's path in that repository), an empty `commit`, and an empty `skills` list.
 
 The statusline runs from `src/statusline.ts` with bun, so there is no build step. End users need bun on `PATH`, which the MCP bundle already requires.
 

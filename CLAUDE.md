@@ -99,6 +99,14 @@ Pick 3–6 concerns that reflect the agent's role. Good defaults surface the gui
 
 If in doubt: if the user would ever invoke it directly, it is a skill. If the model decides when to spawn it, it is an agent.
 
+## Upstream skills
+
+Some skills in `plugins/nerdo-essentials/skills/` are copied from other repositories. `plugins/nerdo-essentials/upstream-skills.json` lists each source repository, the commit last copied, and the skills taken from it.
+
+- Do not edit an upstream skill's files by hand. `bun run skills:sync` replaces them whole on the next run, and the edit is lost.
+- Update upstream skills only with `bun run skills:sync`. It also removes skills the source deleted and records the new commit. See README.md, "Updating upstream skills".
+- A sync that changes any skill is a release: bump the minor version. Its upgrade impact is `none`, because skills are replaced wholesale on reinstall.
+
 ## Reference tools by capability, not by exact MCP name
 
 Guidance in this plugin — agent prompts, the bootstrap block, slash commands, this file — MUST NOT pin a *capability* to a literal `mcp__<server>__<tool>` identifier. Those identifiers break silently when a server is renamed or namespaced, and a STOP-trigger or instruction whose remediation depends on a literal tool-name string just stops firing. The reader is an LLM that resolves the concrete tool at runtime from a capability description; let it.

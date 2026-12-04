@@ -9,6 +9,7 @@
     "version:sync": "bun run --cwd plugins/nerdo-essentials version:sync",
     "bump:patch": "bun run --cwd plugins/nerdo-essentials bump:patch",
     "bump:minor": "bun run --cwd plugins/nerdo-essentials bump:minor",
-    "bump:major": "bun run --cwd plugins/nerdo-essentials bump:major"
+    "bump:major": "bun run --cwd plugins/nerdo-essentials bump:major",
+    "skills:sync": "bun run --cwd plugins/nerdo-essentials skills:sync"
   }
 }
