@@ -17,7 +17,12 @@ The primary plugin. Includes:
 
 **Setup command** — configures statusline and permission bundles.
 
-**Skills** — `socratic-tutor`, a strict tutor that teaches a topic by asking questions, tracks a skill map at levels 0–5, and ends with a final assessment. Start it by asking to be taught, tutored, quizzed, or drilled on a topic. Copied unchanged from [janestreet/agent_skills](https://github.com/janestreet/agent_skills), under the MIT license kept beside it in `skills/socratic-tutor/LICENSE.md`. The commit it was copied from is recorded in `plugins/nerdo-essentials/upstream-skills.json`.
+**Skills** — `command-secrets`, how a command gets its keys: store the key in OpenBao, add a profile naming
+each variable's full OpenBao path and field, add the `bin/` wrapper, and check it. It fires when a command needs
+a token or key from OpenBao, when a CLI is set up, or when a key is added or rotated. A caller that may need
+auth runs `<command>+` first; the plain command has no keys.
+
+`socratic-tutor`, a strict tutor that teaches a topic by asking questions, tracks a skill map at levels 0–5, and ends with a final assessment. Start it by asking to be taught, tutored, quizzed, or drilled on a topic. Copied unchanged from [janestreet/agent_skills](https://github.com/janestreet/agent_skills), under the MIT license kept beside it in `skills/socratic-tutor/LICENSE.md`. The commit it was copied from is recorded in `plugins/nerdo-essentials/upstream-skills.json`.
 
 ### nerdo-mcp-bundle
 
