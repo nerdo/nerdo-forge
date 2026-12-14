@@ -74,6 +74,17 @@ Then in Claude Code:
 /plugin install nerdo-essentials@nerdo-plugins
 ```
 
+### Pi
+
+The same skills load in pi: the root `package.json` declares `pi.skills`, so the repository is a pi package.
+
+```
+pi install git:git@github.com:nerdo/nerdo-forge@<commit>
+```
+
+Pin a commit; a git ref does not move on its own. Agents, slash commands, hooks, the statusline and the MCP servers
+are Claude Code's and do not travel this way.
+
 ### Setup
 
 After installing nerdo-essentials, run:

@@ -107,6 +107,16 @@ Some skills in `plugins/nerdo-essentials/skills/` are copied from other reposito
 - Update upstream skills only with `bun run skills:sync`. It also removes skills the source deleted and records the new commit. See README.md, "Updating upstream skills".
 - A sync that changes any skill is a release: bump the minor version. Its upgrade impact is `none`, because skills are replaced wholesale on reinstall.
 
+## Pi package: skills travel to other harnesses
+
+Skills are the one resource every harness reads: they follow the Agent Skills specification. Agents, slash commands,
+hooks, the statusline and MCP server declarations are Claude Code's, so they stay in the plugin.
+
+`package.json` at the repository root carries `"pi": { "skills": ["./plugins/nerdo-essentials/skills"] }`, which makes
+this repository a pi package. `pi install git:git@github.com:nerdo/nerdo-forge@<sha>` loads the same skill files with no
+copy and no build step. Pin a commit: a git ref is pinned and does not move on its own. Check with
+`pi -e <repo path> -p "list your skills"`, which names `command-secrets`.
+
 ## Reference tools by capability, not by exact MCP name
 
 Guidance in this plugin — agent prompts, the bootstrap block, slash commands, this file — MUST NOT pin a *capability* to a literal `mcp__<server>__<tool>` identifier. Those identifiers break silently when a server is renamed or namespaced, and a STOP-trigger or instruction whose remediation depends on a literal tool-name string just stops firing. The reader is an LLM that resolves the concrete tool at runtime from a capability description; let it.

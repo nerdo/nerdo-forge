@@ -2,6 +2,7 @@
   "name": "nerdo-forge-workspace",
   "version": "1.0.0",
   "private": true,
+  "pi": { "skills": ["./plugins/nerdo-essentials/skills"] },
   "workspaces": ["plugins/nerdo-essentials", "plugins/nerdo-mcp-bundle", "plugins/jj-snapshot"],
   "scripts": {
     "typecheck": "bun run --cwd plugins/nerdo-essentials typecheck",
