@@ -48,8 +48,10 @@ answers `HTTP 403`, so a key for another machine is stored on the Mac.
 Store the value without printing it. At a terminal `sec set` reads a hidden prompt. From the clipboard, pipe it:
 
 ```sh
-pbpaste | sec set vercel/cdriveformat token
+pbpaste | sec set kv/dannel/vercel/cdriveformat token
 ```
+
+Every `sec` command takes the whole OpenBao path, mount first, and puts nothing in front of it: `kv/` followed by the profile's `item`. A path without the mount (`sec set dannel/vercel/cdriveformat token`) fails; it is not stored under `kv/dannel/`. Write the whole path in every `sec` command you give Dannel.
 
 `sec set` keeps the item's other fields and clears SecretSpec's cache for that key. When another tool changed the key, clear the profile's cache yourself:
 
