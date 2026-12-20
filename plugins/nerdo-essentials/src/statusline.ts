@@ -107,7 +107,15 @@ function getJjInfo(): string | null {
     fileCountDisplay = ` ${cyan}(empty)${reset}`;
   }
 
+  const workspaceName =
+    run(`jj workspace list -T 'if(target.current_working_copy(), name ++ "\\n")'`) ?? "";
+  const workspaceDisplay =
+    workspaceName && workspaceName !== "default"
+      ? `\n  ${magenta}workspace ${workspaceName}${reset} ${dimmed}(say rei or reid to bring it back)${reset}`
+      : "";
+
   return [
+    workspaceDisplay,
     `\n  ${cyan}Working copy  ${cyan}(@)${reset} : ${yellow}${changeId}${reset}${fileCountDisplay} ${currentDescDisplay}`,
     `\n  ${cyan}Parent commit ${cyan}(@-)${reset}: ${yellow}${parentChangeId}${reset} ${parentDescDisplay}`,
   ].join("");
